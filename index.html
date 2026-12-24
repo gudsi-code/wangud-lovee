@@ -87,7 +87,6 @@ $('music').onchange = e => {
   musicFile = f;
   $('status').textContent = f.name + ' siap diunggah ♡';
 };
-};
 function newId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}
 async function api(url,options={}){
  const res=await fetch(url,{...options,headers:{...headers,...options.headers}});
@@ -157,12 +156,12 @@ function openGift(g){
  closeModal();const c=colors[g.theme]||colors.pink;
  $('giftRoot').innerHTML=`<div class="gift" style="background:radial-gradient(circle,#fff,${c[0]} 55%,${c[1]})"><article class="giftcard"><div class="eyebrow">A little gift, just for you</div><div style="font-size:110px">${esc(g.flower)}</div><h1>${esc(g.headline)}</h1><p>Untuk ${esc(g.recipient)} ♡</p>${g.photo?`<img class="giftphoto" src="${esc(g.photo)}" alt="Foto kenangan">`:''}${g.music?`<div style="margin:18px 0"><p class="note">♫ Musik untuk menemani hadiah ini</p><audio controls autoplay loop style="width:100%;max-width:360px" src="${esc(g.music)}"></audio><p class="note">Tekan tombol putar jika musik tidak otomatis berbunyi.</p></div>`:''}<p>${esc(g.message)}</p><p>Dengan penuh kasih,<br><b>${esc(g.sender)}</b></p><a class="btn" href="${esc(location.pathname)}">Kembali ke Wangud Lovee</a></article></div>`;
 }
-function decodeOld(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
-async function load(){
- if(location.hash.startsWith('#g=')){
- $('site').classList.add('hidden');$('giftRoot').classList.remove('hidden');$('giftRoot').innerHTML='<div class="gift"><div class="giftcard">Memuat hadiah…</div></div>';
- try{const id=location.hash.slice(3);if(!/^[a-f0-9]{24}$/.test(id))throw new Error('ID hadiah tidak valid.');
- const res=await api(base+'/rest/v1/rpc/get_gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gift_id:id})});const data=await res.json();if(!data)throw new Error('Hadiah tidak ditemukan.');render(data);
+fungsi  decodeOld ( s ) { return  JSON . parse ( decodeURIComponent ( escape ( atob ( s ) ) ) ) }
+ fungsi  asinkron muat ( ) {
+ jika ( lokasi.hash.startsWith ( ' # g = ' ) ) {
+ $ ( 'site' ) . classList . add ( 'hidden' ) ; $ ( 'giftRoot' ) . classList . remove ( 'hidden' ) ; $ ( 'giftRoot' ) . innerHTML = '<div class="gift"><div class="giftcard">Memuat hadiah…</div></div>' ;
+ try { const  id = location.hash.slice ( 3 ) ; if ( ! / ^ [ a-f0-9]{24}$/ . test ( id ) ) throw new Error ( ' ID hadiah tidak valid. ' ) ;  
+ const  res = await  api ( base + '/rest / v1/rpc/get_gift' , { method : 'POST' , headers : { ' Content -Type' : ' application/json' } , body : JSON.stringify ( { gift_id : id } ) } ) ; const data = await res.json ( ) ; if ( ! data ) throw new Error ( ' Hadiah tidak ditemukan.' ) ; render ( data ) ;    
  }catch(e){$('giftRoot').innerHTML=`<div class="gift"><div class="giftcard"><h2>Hadiah belum bisa dibuka</h2><p>${esc(e.message)}</p><a class="btn" href="${esc(location.pathname)}">Kembali</a></div></div>`}
  }else if(location.hash.startsWith('#gift=')){try{render(decodeOld(location.hash.slice(6)))}catch(e){$('status').textContent='Link hadiah tidak terbaca.'}}else update();
 }
