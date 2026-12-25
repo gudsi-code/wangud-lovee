@@ -69,17 +69,6 @@ $('music').onchange = e => {
 
   if (!f) return;
 
-  const ext = f.name.split('.').pop().toLowerCase();
-  const allowed = ['mp3', 'm4a', 'wav'];
-
-  if (!allowed.includes(ext)) {
-    $('status').textContent =
-      'Format file: ' + ext +
-      '. Gunakan MP3, M4A, atau WAV.';
-    e.target.value = '';
-    return;
-  }
-
   if (f.size > 10 * 1024 * 1024) {
     $('status').textContent = 'Musik maksimal 10 MB.';
     e.target.value = '';
@@ -87,7 +76,6 @@ $('music').onchange = e => {
   }
 
   musicFile = f;
-
   $('status').textContent =
     'Musik siap diunggah ♡ ' + f.name;
 };
@@ -98,14 +86,50 @@ async function api(url,options={}){
  if(!res.ok){let detail='';try{const j=await res.json();detail=j.message||j.error||j.details||''}catch(e){}throw new Error('Supabase ('+res.status+'): '+(detail||'Permintaan gagal. Periksa konfigurasi dan izin.'))}
  return res;
 }
-async function uploadMusic(f){
- if(!f)return '';
- const ext=f.name.split('.').pop().toLowerCase();
- const mime={mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav'}[ext];
- const path='music/'+newId()+'.'+ext;
- await api(base+'/storage/v1/object/'+SUPABASE_BUCKET+'/'+path,{method:'POST',headers:{'Content-Type':mime,'x-upsert':'false'},body:f});
- return base+'/storage/v1/object/public/'+SUPABASE_BUCKET+'/'+path;
-}
+async function uploadMusic(f) {
+  if (!f) return '';
+
+  const types = {
+    'audio/mpeg': 'mp3',
+    'audio/mp3': 'mp3',
+    'audio/mp4': 'm4a',
+    'audio/x-m4a': 'm4a',
+    'audio/wav': 'wav',
+    'audio/x-wav': 'wav',
+    'audio/ogg': 'ogg',
+    'audio/opus': 'opus',
+    'audio/webm': 'webm'
+  };
+
+  const mime = f.type.toLowerCase();
+  const ext = f.name.split('.').pop().toLowerCase();
+
+  const format = types[mime] ||
+    (['mp3','m4a','wav','ogg','opus','webm']
+      .includes(ext) ? ext : '');
+
+  if (!format) {
+    throw new Error('Format audio tidak dikenali.');
+  }
+
+  const path = 'music/' + newId() + '.' + format;
+
+  await api(
+    base + '/storage/v1/object/' +
+    SUPABASE_BUCKET + '/' + path,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': mime || 'application/octet-stream',
+        'x-upsert': 'false'
+      },
+      body: f
+    }
+  );
+
+  return base + '/storage/v1/object/public/' +
+    SUPABASE_BUCKET + '/' + path;
+ }
 function gift(){return {sender:$('sender').value||'Seseorang',recipient:$('recipient').value||'Kamu',headline:$('headline').value,message:$('message').value,flower,theme,photo,music:'',game:$('game').value,question:$('question').value.trim(),answer:$('answer').value.trim(),hint:$('hint').value}}
 function modal(s){$('modalbox').innerHTML=s;$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}
