@@ -180,6 +180,27 @@ textarea { min-height: 90px; resize: vertical; }
   .nav a { font-size: 11px; }
   .templates { gap: 9px; }
 }
+
+/* Celebration effects on the opened gift */
+.fireworks-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 30;
+}
+.celebration-label {
+  display: inline-block; margin: 8px 0 14px; padding: 8px 15px;
+  border-radius: 999px; color: #a84f70; background: #fff0f5;
+  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  animation: lovePop .7s ease both;
+}
+@keyframes lovePop {
+  0% { opacity: 0; transform: scale(.75) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.06) translateY(0); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebration-label { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -815,14 +836,142 @@ function runGame(data) {
   });
 }
 
+function startFireworks() {
+  // Bersihkan animasi sebelumnya jika hadiah dibuka ulang.
+  const previous = $('giftFireworks');
+  if (previous) previous.remove();
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'giftFireworks';
+  canvas.className = 'fireworks-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+
+  const context = canvas.getContext('2d');
+  if (!context) {
+    canvas.remove();
+    return;
+  }
+
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let nextBurstAt = 0;
+  const particles = [];
+  const palette = ['#ff5c8a', '#ffd166', '#7bdff2', '#b8f2a1', '#c7a4ff', '#ffffff', '#ff9f1c'];
+  const duration = 6200;
+  let startedAt = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst(x, y) {
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    const count = 34 + Math.floor(Math.random() * 18);
+    const force = 2.1 + Math.random() * 2.1;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+      const speed = force * (0.45 + Math.random() * 0.75);
+      const life = 48 + Math.random() * 34;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life,
+        maxLife: life,
+        size: 1.4 + Math.random() * 2.2,
+        color: Math.random() < 0.18 ? palette[Math.floor(Math.random() * palette.length)] : color,
+        sparkle: Math.random() < 0.35
+      });
+    }
+  }
+
+  function animate(now) {
+    if (!startedAt) startedAt = now;
+    const elapsed = now - startedAt;
+    context.clearRect(0, 0, width, height);
+
+    if (elapsed < duration && now >= nextBurstAt) {
+      const x = width * (0.12 + Math.random() * 0.76);
+      const y = height * (0.12 + Math.random() * 0.48);
+      burst(x, y);
+      if (Math.random() > 0.45) {
+        burst(width * (0.15 + Math.random() * 0.7), height * (0.15 + Math.random() * 0.42));
+      }
+      nextBurstAt = now + 520 + Math.random() * 430;
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const particle = particles[i];
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.vy += 0.035;
+      particle.vx *= 0.986;
+      particle.vy *= 0.986;
+      particle.life -= 1;
+
+      if (particle.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+
+      const alpha = Math.max(0, particle.life / particle.maxLife);
+      context.globalAlpha = alpha;
+      context.fillStyle = particle.color;
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.size * (particle.sparkle ? 1.25 : 1), 0, Math.PI * 2);
+      context.fill();
+
+      if (particle.sparkle && particle.life % 7 < 3) {
+        context.strokeStyle = particle.color;
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(particle.x - 4, particle.y);
+        context.lineTo(particle.x + 4, particle.y);
+        context.moveTo(particle.x, particle.y - 4);
+        context.lineTo(particle.x, particle.y + 4);
+        context.stroke();
+      }
+    }
+    context.globalAlpha = 1;
+
+    if (elapsed < duration || particles.length) {
+      frame = window.requestAnimationFrame(animate);
+    } else {
+      canvas.remove();
+      window.removeEventListener('resize', resize);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  frame = window.requestAnimationFrame(animate);
+
+}
+
 function openGift(data) {
   closeModal();
   const palette = colors[data.theme] || colors.pink;
   const musicHtml = data.music
     ? `<div style="margin:18px 0">
-         <p class="note">♫ Musik untuk menemani hadiah ini</p>
-         <audio controls loop preload="none" playsinline style="width:100%;max-width:360px" src="${esc(data.music)}"></audio>
-         <p class="note">Jika musik tidak otomatis berbunyi, tekan tombol putar.</p>
+         <p class="note" id="musicStatus" aria-live="polite">♫ Menyiapkan musik hadiah…</p>
+         <audio id="giftMusic" controls autoplay loop preload="auto" playsinline
+           style="width:100%;max-width:360px" src="${esc(data.music)}">
+           Browser Anda tidak mendukung pemutar audio.
+         </audio>
+         <p class="note">Musik akan diputar berulang. Jika browser memblokir putar otomatis, tekan tombol Play.</p>
        </div>`
     : '';
 
@@ -830,6 +979,7 @@ function openGift(data) {
     <div class="gift" style="background:radial-gradient(circle,#fff,${palette[0]} 55%,${palette[1]})">
       <article class="giftcard">
         <div class="eyebrow">A little gift, just for you</div>
+        <div class="celebration-label">🎆 Surprise! Hari ini spesial untukmu ♡</div>
         <div style="font-size:110px">${esc(data.flower || '💐')}</div>
         <h1>${esc(data.headline || 'Sebuah hadiah kecil untukmu')}</h1>
         <p>Untuk ${esc(data.recipient || 'Kamu')} ♡</p>
@@ -841,6 +991,31 @@ function openGift(data) {
       </article>
     </div>
   `;
+
+  // Rayakan momen hadiah terbuka dengan kembang api selama beberapa detik.
+  startFireworks();
+
+  // Coba putar langsung setelah hadiah dibuka. Browser tetap dapat membatasi
+  // autoplay bersuara; kontrol audio disediakan sebagai cadangan.
+  const audio = $('giftMusic');
+  const status = $('musicStatus');
+
+  if (audio && status) {
+    audio.addEventListener('playing', () => {
+      status.textContent = '♫ Musik sedang diputar untukmu ♡';
+    }, { once: true });
+
+    audio.addEventListener('error', () => {
+      status.textContent = 'Musik tidak dapat dimuat. Periksa file atau tautan musiknya.';
+    }, { once: true });
+
+    const playAttempt = audio.play();
+    if (playAttempt && typeof playAttempt.then === 'function') {
+      playAttempt.catch(() => {
+        status.textContent = '♡ Tekan tombol Play untuk mulai mendengarkan musik.';
+      });
+    }
+  }
 }
 
 function decodeOld(encoded) {
