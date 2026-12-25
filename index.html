@@ -1,264 +1,62 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f5"><title>Wangud Lovee</title>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f5"><title>Wangud Lovee</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-:root{--rose:#a84f70;--ink:#382833;--muted:#887681;--line:#eadce2;--cream:#fffaf8}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:linear-gradient(180deg,#fffaf8,#fff8f7,#fffdfb);color:var(--ink);font-family:'DM Sans',sans-serif;letter-spacing:-.01em}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.bar{position:sticky;top:0;background:#fffaf8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:italic 600 clamp(24px,4vw,31px) 'Playfair Display',serif;color:#9c4569;letter-spacing:-1px}.nav a{color:var(--ink);text-decoration:none;margin-left:15px;font-size:13px}.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#b45b7b,#984463);color:white;font-weight:700;box-shadow:0 9px 22px #9e45672e}.btn:disabled{opacity:.6;cursor:wait}.alt{background:white;color:var(--rose);border:1px solid var(--line);box-shadow:none}.hero{padding:74px 0 66px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,78px);align-items:center;min-height:520px}.eyebrow{font-size:10px;letter-spacing:2.8px;text-transform:uppercase;color:var(--rose);font-weight:bold}.hero h1{font:600 clamp(48px,6.5vw,76px)/1.03 'Playfair Display',serif;letter-spacing:-2.5px;margin:20px 0 17px}.hero h1 em{font-weight:500;color:var(--rose)}p{line-height:1.7;color:var(--muted)}.hero p{max-width:460px;margin-bottom:25px}.art{position:relative;min-height:390px;border-radius:46% 46% 30px 30px;background:radial-gradient(ellipse at 50% 43%,#fffdfd,#f9e9ee 47%,#efd0dc);display:grid;place-items:center;font-size:clamp(130px,17vw,190px);box-shadow:0 25px 70px #824b611f;overflow:hidden}.art:after{content:"made with love";position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:italic 15px 'Playfair Display',serif;color:#9b657b;white-space:nowrap}.center{text-align:center;margin:42px 0 28px}.center h2{font:600 clamp(29px,4vw,39px) 'Playfair Display',serif;margin:12px 0}.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:72px}.tpl,.panel{background:white;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 18px 48px #5b354411}.tpl{text-align:left;padding:13px 13px 17px}.tpl div{height:145px;background:linear-gradient(145deg,#f9edf1,#f1dce4);border-radius:16px;display:grid;place-items:center;font-size:67px}.tpl b{display:block;margin:15px 4px 5px}.tpl small{display:block;margin:0 4px;color:var(--muted)}.studio{padding:65px 0 72px;background:linear-gradient(180deg,#f8ebef88,transparent);border-block:1px solid var(--line)}.studio .center{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel h2{font:600 27px 'Playfair Display',serif;margin:0 0 18px}.field{margin:17px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fffdfd;color:var(--ink)}textarea{min-height:90px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid var(--line);border-radius:30px;background:white;padding:10px 14px;color:var(--ink);font-size:12px}.choice.active{border-color:var(--rose);background:#fff0f5;color:var(--rose)}.preview{position:sticky;top:85px;text-align:center;background:linear-gradient(155deg,#fff,#fbf0f4)}.stage{min-height:390px;border-radius:20px;background:radial-gradient(circle,#fff,#f9e8ee 58%,#f0d1dc);display:grid;place-items:center;padding:25px}.flower{font-size:140px;filter:drop-shadow(0 13px 10px #5c37451f)}.preview h3{font:600 29px 'Playfair Display',serif}.note{font-size:12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:68px}.features .panel p{font-size:13px}.footer{text-align:center;border-top:1px solid var(--line);padding:30px;color:var(--muted);font-size:13px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#38202d99;backdrop-filter:blur(5px);z-index:10;display:grid;place-items:center;padding:16px}.modalbox{background:#fffafa;border-radius:22px;padding:25px;width:min(500px,100%);max-height:90vh;overflow:auto;text-align:center}.opts{display:grid;gap:9px;margin:15px 0}.opts button,.cardbtn{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.gift{min-height:100vh;background:radial-gradient(circle at 50% 20%,#fffdfd,#f8e8ee 60%,#efd0dc);display:grid;place-items:center;padding:20px}.giftcard{background:white;border:1px solid var(--line);border-radius:25px;padding:clamp(24px,5vw,45px);text-align:center;width:min(600px,100%);box-shadow:0 20px 60px #914b6522}.giftcard h1{font:600 38px 'Playfair Display',serif}.giftcard p{white-space:pre-wrap}.giftphoto{max-width:100%;max-height:250px;border-radius:15px}
+:root{--rose:#a84f70;--ink:#382833;--muted:#887681;--line:#eadce2;--cream:#fffaf8}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:linear-gradient(180deg,#fffaf8,#fff8f7,#fffdfb);color:var(--ink);font-family:'DM Sans',sans-serif;letter-spacing:-.01em}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.bar{position:sticky;top:0;background:#fffaf8ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:italic 600 clamp(24px,4vw,31px) 'Playfair Display',serif;color:#9c4569;letter-spacing:-1px}.nav a{color:var(--ink);text-decoration:none;margin-left:15px;font-size:13px}.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#b45b7b,#984463);color:white;font-weight:700;box-shadow:0 9px 22px #9e45672e}.btn:disabled{opacity:.6;cursor:wait}.alt{background:white;color:var(--rose);border:1px solid var(--line);box-shadow:none}.hero{padding:74px 0 66px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,78px);align-items:center;min-height:520px}.eyebrow{font-size:10px;letter-spacing:2.8px;text-transform:uppercase;color:var(--rose);font-weight:bold}.hero h1{font:600 clamp(48px,6.5vw,76px)/1.03 'Playfair Display',serif;letter-spacing:-2.5px;margin:20px 0 17px}.hero h1 em{font-weight:500;color:var(--rose)}p{line-height:1.7;color:var(--muted)}.hero p{max-width:460px;margin-bottom:25px}.art{position:relative;min-height:390px;border-radius:46% 46% 30px 30px;background:radial-gradient(ellipse at 50% 43%,#fffdfd,#f9e9ee 47%,#efd0dc);display:grid;place-items:center;font-size:clamp(130px,17vw,190px);box-shadow:0 25px 70px #824b611f;overflow:hidden}.art:after{content:"made with love";position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font:italic 15px 'Playfair Display',serif;color:#9b657b;white-space:nowrap}.center{text-align:center;margin:42px 0 28px}.center h2{font:600 clamp(29px,4vw,39px) 'Playfair Display',serif;margin:12px 0}.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:72px}.tpl,.panel{background:white;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 18px 48px #5b354411}.tpl{text-align:left;padding:13px 13px 17px}.tpl div{height:145px;background:linear-gradient(145deg,#f9edf1,#f1dce4);border-radius:16px;display:grid;place-items:center;font-size:67px}.tpl b{display:block;margin:15px 4px 5px}.tpl small{display:block;margin:0 4px;color:var(--muted)}.studio{padding:65px 0 72px;background:linear-gradient(180deg,#f8ebef88,transparent);border-block:1px solid var(--line)}.studio .center{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel h2{font:600 27px 'Playfair Display',serif;margin:0 0 18px}.field{margin:17px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fffdfd;color:var(--ink)}textarea{min-height:90px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid var(--line);border-radius:30px;background:white;padding:10px 14px;color:var(--ink);font-size:12px}.choice.active{border-color:var(--rose);background:#fff0f5;color:var(--rose)}.preview{position:sticky;top:85px;text-align:center;background:linear-gradient(155deg,#fff,#fbf0f4)}.stage{min-height:390px;border-radius:20px;background:radial-gradient(circle,#fff,#f9e8ee 58%,#f0d1dc);display:grid;place-items:center;padding:25px}.flower{font-size:140px;filter:drop-shadow(0 13px 10px #5c37451f)}.preview h3{font:600 29px 'Playfair Display',serif}.note{font-size:12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:68px}.features .panel p{font-size:13px}.footer{text-align:center;border-top:1px solid var(--line);padding:30px;color:var(--muted);font-size:13px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#38202d99;backdrop-filter:blur(5px);z-index:10;display:grid;place-items:center;padding:16px}.modalbox{background:#fffafa;border-radius:22px;padding:25px;width:min(500px,100%);max-height:90vh;overflow:auto;text-align:center}.opts{display:grid;gap:9px;margin:15px 0}.opts button,.cardbtn{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.gift{min-height:100vh;background:radial-gradient(circle at 50% 20%,#fffdfd,#f8e8ee 60%,#efd0dc);display:grid;place-items:center;padding:20px}.giftcard{background:white;border:1px solid var(--line);border-radius:25px;padding:clamp(24px,5vw,45px);text-align:center;width:min(600px,100%);box-shadow:0 20px 60px #914b6522}.giftcard h1{font:600 38px 'Playfair Display',serif}.giftcard p{white-space:pre-wrap}.giftphoto{max-width:100%;max-height:250px;border-radius:15px}.field small{color:var(--muted)}
 @media(max-width:740px){.nav{height:66px}.nav a:not(.cta){display:none}.nav .cta{padding:12px 18px;font-size:12px}.hero,.grid{grid-template-columns:1fr}.hero{padding:42px 0 38px;min-height:0;gap:27px}.hero h1{font-size:clamp(45px,12vw,62px)}.art{min-height:270px;font-size:132px}.templates{grid-template-columns:repeat(2,1fr);gap:12px}.tpl{padding:10px}.tpl div{height:118px;font-size:57px}.tpl b{font-size:13px}.features{grid-template-columns:1fr}.panel{padding:18px}.preview{position:static;grid-row:1}.stage{min-height:280px}.flower{font-size:112px}.studio{padding:45px 0 50px}}
-</style></head><body>
+</style></head>
+<body>
 <div id="site"><header class="bar"><div class="wrap nav"><div class="brand">Wangud Lovee ♡</div><div><a href="#home">Beranda</a><a href="#templates">Template</a><a href="#studio">Studio</a><a href="#games">Game</a><a class="btn cta" href="#studio">Buat hadiah</a></div></div></header>
 <main><section class="wrap hero" id="home"><div><div class="eyebrow">A little gift, a lot of feelings</div><h1>Hadiah kecil,<br><em>kenangan</em><br>selamanya.</h1><p>Buat buket digital dan hadiah personal dengan caramu sendiri. Pilih bunga, tulis pesan, tambahkan foto, lalu bagikan kejutan manis melalui satu link spesial.</p><a class="btn" href="#studio">Mulai membuat ♡</a> <a class="btn alt" href="#templates">Lihat template</a></div><div class="art" id="heroFlower">💐</div></section>
-<section class="wrap" id="templates"><div class="center"><div class="eyebrow">Simple & personal</div><h2>Semudah merangkai perasaan.</h2><p>Pilih inspirasi hadiah untuk memulai.</p></div><div class="templates">
-<button class="tpl" data-flower="💐" data-theme="pink"><div>💐</div><b>For Someone Special</b><small>Buket penuh arti</small></button>
-<button class="tpl" data-flower="🌷" data-theme="lilac"><div>🌷</div><b>Family Warmth</b><small>Hadiah untuk keluarga</small></button>
-<button class="tpl" data-flower="🌻" data-theme="cream"><div>🌻</div><b>Sunshine Day</b><small>Warna ceria</small></button>
-<button class="tpl" data-flower="🌹" data-theme="pink"><div>🌹</div><b>Birthday Bloom</b><small>Ucapan ulang tahun</small></button></div></section>
+<section class="wrap" id="templates"><div class="center"><div class="eyebrow">Simple & personal</div><h2>Semudah merangkai perasaan.</h2><p>Pilih inspirasi hadiah untuk memulai.</p></div><div class="templates"><button class="tpl" data-flower="💐" data-theme="pink"><div>💐</div><b>For Someone Special</b><small>Buket penuh arti</small></button><button class="tpl" data-flower="🌷" data-theme="lilac"><div>🌷</div><b>Family Warmth</b><small>Hadiah untuk keluarga</small></button><button class="tpl" data-flower="🌻" data-theme="cream"><div>🌻</div><b>Sunshine Day</b><small>Warna ceria</small></button><button class="tpl" data-flower="🌹" data-theme="pink"><div>🌹</div><b>Birthday Bloom</b><small>Ucapan ulang tahun</small></button></div></section>
 <section class="studio" id="studio"><div class="wrap"><div class="center"><div class="eyebrow">Your little gift studio</div><h2>Rangkai hadiahmu</h2><p>Isi detail dan lihat pratinjau secara langsung.</p></div><div class="grid"><div class="panel"><h2>Studio hadiah</h2>
-<div class="field"><label for="sender">Nama pengirim</label><input id="sender" placeholder="Contoh: Wangud"></div>
-<div class="field"><label for="recipient">Nama penerima</label><input id="recipient" placeholder="Untuk siapa hadiah ini?"></div>
-<div class="field"><label for="headline">Judul hadiah</label><input id="headline" value="Sebuah hadiah kecil untukmu"></div>
-<div class="field"><label for="message">Pesan spesial</label><textarea id="message">Terima kasih sudah menjadi bagian dari cerita indah ini. Semoga hadiah kecil ini membuat harimu lebih hangat. ♡</textarea></div>
-<div class="field"><label>Pilih buket</label><div class="choices" id="flowers"><button class="choice active" data-f="💐">💐 Buket</button><button class="choice" data-f="🌷">🌷 Tulip</button><button class="choice" data-f="🌻">🌻 Sunflower</button><button class="choice" data-f="🌹">🌹 Mawar</button><button class="choice" data-f="🪻">🪻 Lavender</button></div></div>
-<div class="field"><label>Warna tema</label><div class="choices" id="themes"><button class="choice active" data-t="pink">Dusty pink</button><button class="choice" data-t="cream">Cream</button><button class="choice" data-t="lilac">Lilac</button><button class="choice" data-t="sage">Sage</button></div></div>
-<div class="field"><label for="photo">Foto kenangan (opsional)</label><input type="file" id="photo" accept="image/*"><small class="note">Foto maksimal 450 KB.</small></div>
-<div class="field"><label for="music">Musik hadiah (opsional)</label><input type="file" id="music" accept=".mp3,.m4a,.wav,audio/*"><small class="note">MP3, M4A, atau WAV maksimal 10 MB. Musik diunggah ke penyimpanan online.</small></div>
-<div class="field"><label for="game">Game sebelum hadiah dibuka</label><select id="game"><option value="memory">Memory of Love — cocokkan simbol</option><option value="quiz">Our Little Quiz — kuis pasangan/keluarga</option><option value="puzzle">Puzzle of Memories — susun cerita</option><option value="none">Tanpa permainan</option></select></div>
-<div class="field"><label for="question">Pertanyaan rahasia (opsional)</label><input id="question" placeholder="Contoh: Apa makanan kesukaan kita?"></div>
-<div class="field"><label for="answer">Jawaban rahasia</label><input id="answer" placeholder="Jawaban (opsional)"></div>
-<div class="field"><label for="hint">Clue / petunjuk jika jawaban salah (opsional)</label><input id="hint" placeholder="Contoh: Makanan ini sering kita pesan bersama..."></div>
-<button class="btn" id="create" style="width:100%">Buat link hadiah ♡</button><p class="note" id="status" role="status">Link pendek dibuat melalui penyimpanan online.</p></div>
-<div class="panel preview"><div class="stage" id="stage"><div><div class="flower" id="pflower">💐</div><h3 id="ptitle">Sebuah hadiah kecil untukmu</h3><p id="pto">Untuk seseorang yang spesial ♡</p><span>made with love</span></div></div><p><button class="btn alt" id="previewBtn">Lihat preview</button></p></div></div></div></section>
+<div class="field"><label for="sender">Nama pengirim</label><input id="sender" maxlength="80" placeholder="Contoh: Wangud"></div><div class="field"><label for="recipient">Nama penerima</label><input id="recipient" maxlength="80" placeholder="Untuk siapa hadiah ini?"></div><div class="field"><label for="headline">Judul hadiah</label><input id="headline" maxlength="120" value="Sebuah hadiah kecil untukmu"></div><div class="field"><label for="message">Pesan spesial</label><textarea id="message" maxlength="3000">Terima kasih sudah menjadi bagian dari cerita indah ini. Semoga hadiah kecil ini membuat harimu lebih hangat. ♡</textarea></div>
+<div class="field"><label>Pilih buket</label><div class="choices" id="flowers"><button type="button" class="choice active" data-f="💐">💐 Buket</button><button type="button" class="choice" data-f="🌷">🌷 Tulip</button><button type="button" class="choice" data-f="🌻">🌻 Sunflower</button><button type="button" class="choice" data-f="🌹">🌹 Mawar</button><button type="button" class="choice" data-f="🪻">🪻 Lavender</button></div></div><div class="field"><label>Warna tema</label><div class="choices" id="themes"><button type="button" class="choice active" data-t="pink">Dusty pink</button><button type="button" class="choice" data-t="cream">Cream</button><button type="button" class="choice" data-t="lilac">Lilac</button><button type="button" class="choice" data-t="sage">Sage</button></div></div>
+<div class="field"><label for="photo">Foto kenangan (opsional)</label><input type="file" id="photo" accept="image/*"><small class="note">Foto maksimal 450 KB.</small></div><div class="field"><label for="music">Musik hadiah (opsional)</label><input type="file" id="music" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/ogg"><small class="note">MP3, M4A, WAV, atau OGG maksimal 10 MB. Musik diunggah ke penyimpanan online.</small></div>
+<div class="field"><label for="game">Game sebelum hadiah dibuka</label><select id="game"><option value="memory">Memory of Love — cocokkan simbol</option><option value="quiz">Our Little Quiz — kuis ringan</option><option value="puzzle">Puzzle of Memories — susun cerita</option><option value="none">Tanpa permainan</option></select></div><div class="field"><label for="question">Pertanyaan rahasia (opsional)</label><input id="question" maxlength="250" placeholder="Contoh: Apa makanan kesukaan kita?"></div><div class="field"><label for="answer">Jawaban rahasia</label><input id="answer" maxlength="250" placeholder="Jawaban (opsional)"></div><div class="field"><label for="hint">Clue / petunjuk jika jawaban salah (opsional)</label><input id="hint" maxlength="250" placeholder="Contoh: Makanan ini sering kita pesan bersama..."></div><button type="button" class="btn" id="create" style="width:100%">Buat link hadiah ♡</button><p class="note" id="status" role="status" aria-live="polite">Siapkan hadiahmu, lalu buat link untuk dibagikan.</p></div>
+<div class="panel preview"><div class="stage" id="stage"><div><div class="flower" id="pflower">💐</div><h3 id="ptitle">Sebuah hadiah kecil untukmu</h3><p id="pto">Untuk seseorang yang spesial ♡</p><span>made with love</span></div></div><p><button type="button" class="btn alt" id="previewBtn">Lihat preview</button></p></div></div></div></section>
 <section class="wrap" id="games"><div class="center"><div class="eyebrow">A little more magic</div><h2>Hadiah dengan kejutan kecil.</h2><p>Penerima menyelesaikan permainan ringan sebelum membuka pesan.</p></div><div class="features"><div class="panel">🧩 <b>Puzzle of Memories</b><p>Susun kata menjadi cerita sederhana.</p></div><div class="panel">💞 <b>Our Little Quiz</b><p>Kuis ringan tentang kenangan pasangan atau keluarga.</p></div><div class="panel">🌸 <b>Memory of Love</b><p>Cocokkan kartu hingga semua pasangan ditemukan.</p></div></div></section></main><footer class="footer">Wangud Lovee ♡ · Dibuat dengan sedikit cinta, untuk banyak kenangan.</footer></div>
 <div id="giftRoot" class="hidden"></div><div id="modal" class="modal hidden"><div class="modalbox" id="modalbox"></div></div>
 <script>
-const $=x=>document.getElementById(x);
-// Gunakan URL proyek tanpa /rest/v1/ dan hanya publishable/anon key.
+'use strict';
+const $=id=>document.getElementById(id);
+// Konfigurasi ini memakai URL proyek dan publishable/anon key. Jangan pernah taruh service_role/secret key di browser.
 const SUPABASE_URL='https://sznbgzitkrycsfffaavm.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_TnqFeoQ5DcpSxdG9x2RMrg_0u27mjy-';
 const SUPABASE_BUCKET='wangud-lovee-files';
 const base=SUPABASE_URL.replace(/\/+$/,'').replace(/\/rest\/v1$/,'');
 const headers={apikey:SUPABASE_ANON_KEY};
-if(SUPABASE_ANON_KEY.startsWith('eyJ')) headers.Authorization='Bearer '+SUPABASE_ANON_KEY;
+if(SUPABASE_ANON_KEY.startsWith('eyJ'))headers.Authorization='Bearer '+SUPABASE_ANON_KEY;
 let flower='💐',theme='pink',photo='',musicFile=null,photoRead=Promise.resolve();
 const colors={pink:['#fff0f5','#f4c8d9','#b94f78'],cream:['#fff8e9','#ead9b9','#9b7652'],lilac:['#f6f0ff','#ded1f2','#8666a8'],sage:['#f1f6ef','#d9e5d5','#617d62']};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function update(){
- $('pflower').textContent=flower;$('heroFlower').textContent=flower;
- $('ptitle').textContent=$('headline').value||'Sebuah hadiah kecil untukmu';
- $('pto').textContent=$('recipient').value?'Untuk '+$('recipient').value+' ♡':'Untuk seseorang yang spesial ♡';
- const c=colors[theme];$('stage').style.background=`radial-gradient(circle,#fff,${c[0]} 55%,${c[1]})`;$('ptitle').style.color=c[2];
-}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(message){$('status').textContent=message}
+function update(){ $('pflower').textContent=flower;$('heroFlower').textContent=flower;$('ptitle').textContent=$('headline').value||'Sebuah hadiah kecil untukmu';$('pto').textContent=$('recipient').value?'Untuk '+$('recipient').value+' ♡':'Untuk seseorang yang spesial ♡';const c=colors[theme]||colors.pink;$('stage').style.background=`radial-gradient(circle,#fff,${c[0]} 55%,${c[1]})`;$('ptitle').style.color=c[2] }
 ['sender','recipient','headline','message'].forEach(id=>$(id).addEventListener('input',update));
-function selectChoices(){
- document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('active',b.dataset.f===flower));
- document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('active',b.dataset.t===theme));update();
-}
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flower=b.dataset.f;selectChoices()});
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;selectChoices()});
-document.querySelectorAll('[data-flower]').forEach(b=>b.onclick=()=>{flower=b.dataset.flower;theme=b.dataset.theme;selectChoices();$('studio').scrollIntoView({behavior:'smooth'})});
-$('photo').onchange=e=>{
- const f=e.target.files[0];photo='';photoRead=Promise.resolve();
- if(!f)return;
- if(f.size>450000||!f.type.startsWith('image/')){$('status').textContent='Pilih foto valid maksimal 450 KB.';e.target.value='';return}
- photoRead=new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{photo=r.result;resolve()};r.onerror=()=>reject(new Error('Foto gagal dibaca.'));r.readAsDataURL(f)});
- photoRead.catch(err=>{$('status').textContent=err.message});
-};
-$('music').onchange = e => {
-  const f = e.target.files[0];
-  musicFile = null;
-
-  if (!f) return;
-
-  if (f.size > 10 * 1024 * 1024) {
-    $('status').textContent = 'Musik maksimal 10 MB.';
-    e.target.value = '';
-    return;
-  }
-
-  musicFile = f;
-  $('status').textContent =
-    'Musik siap diunggah ♡ ' + f.name;
-};
- 
-function newId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}
-async function api(url,options={}){
- const res=await fetch(url,{...options,headers:{...headers,...options.headers}});
- if(!res.ok){let detail='';try{const j=await res.json();detail=j.message||j.error||j.details||''}catch(e){}throw new Error('Supabase ('+res.status+'): '+(detail||'Permintaan gagal. Periksa konfigurasi dan izin.'))}
- return res;
-}
-async function uploadMusic(f) {
-  if (!f) return '';
-
-  const types = {
-    'audio/mpeg': 'mp3',
-    'audio/mp3': 'mp3',
-    'audio/mp4': 'm4a',
-    'audio/x-m4a': 'm4a',
-    'audio/wav': 'wav',
-    'audio/x-wav': 'wav',
-    'audio/ogg': 'ogg',
-    'audio/opus': 'opus',
-    'audio/webm': 'webm'
-  };
-
-  const mime = f.type.toLowerCase();
-  const ext = f.name.split('.').pop().toLowerCase();
-
-  const format = types[mime] ||
-    (['mp3','m4a','wav','ogg','opus','webm']
-      .includes(ext) ? ext : '');
-
-  if (!format) {
-    throw new Error('Format audio tidak dikenali.');
-  }
-
-  const path = 'music/' + newId() + '.' + format;
-
-  await api(
-    base + '/storage/v1/object/' +
-    SUPABASE_BUCKET + '/' + path,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': mime || 'application/octet-stream',
-        'x-upsert': 'false'
-      },
-      body: f
-    }
-  );
-
-  return base + '/storage/v1/object/public/' +
-    SUPABASE_BUCKET + '/' + path;
- }
-function gift(){return {sender:$('sender').value||'Seseorang',recipient:$('recipient').value||'Kamu',headline:$('headline').value,message:$('message').value,flower,theme,photo,music:'',game:$('game').value,question:$('question').value.trim(),answer:$('answer').value.trim(),hint:$('hint').value}}
-function modal(s){$('modalbox').innerHTML=s;$('modal').classList.remove('hidden')}
+function selectChoices(){document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('active',b.dataset.f===flower));document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('active',b.dataset.t===theme));update()}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{flower=b.dataset.f;selectChoices()}));document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.t;selectChoices()}));document.querySelectorAll('[data-flower]').forEach(b=>b.addEventListener('click',()=>{flower=b.dataset.flower;theme=b.dataset.theme;selectChoices();$('studio').scrollIntoView({behavior:'smooth'})}));
+$('photo').addEventListener('change',e=>{const f=e.target.files?.[0];photo='';photoRead=Promise.resolve();if(!f)return;if(!f.type.startsWith('image/')||f.size>450000){setStatus('Pilih file gambar valid dengan ukuran maksimal 450 KB.');e.target.value='';return}photoRead=new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{photo=reader.result;resolve()};reader.onerror=()=>reject(new Error('Foto gagal dibaca. Coba pilih file lain.'));reader.readAsDataURL(f)});photoRead.catch(err=>setStatus(err.message))});
+$('music').addEventListener('change',e=>{const f=e.target.files?.[0]||null;musicFile=null;if(!f){setStatus('Pilihan musik dibatalkan.');return}const ext=f.name.split('.').pop().toLowerCase();const allowed=['mp3','m4a','wav','ogg'];if(f.size>10*1024*1024){e.target.value='';setStatus('Musik terlalu besar. Batas ukuran 10 MB.');return}if(!allowed.includes(ext)&&!f.type.toLowerCase().startsWith('audio/')){e.target.value='';setStatus('Format tidak dikenali. Gunakan MP3, M4A, WAV, atau OGG.');return}musicFile=f;setStatus('Musik siap diunggah: '+f.name+' ♡')});
+function newId(){const bytes=new Uint8Array(12);if(!crypto?.getRandomValues)throw new Error('Browser ini tidak mendukung pembuatan ID aman.');crypto.getRandomValues(bytes);return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('')}
+async function api(url,options={}){let response;try{response=await fetch(url,{...options,headers:{...headers,...(options.headers||{})}})}catch(err){throw new Error('Tidak dapat terhubung ke Supabase. Periksa koneksi internet atau pengaturan CORS.')}if(!response.ok){let message='';try{const body=await response.json();message=body.message||body.error_description||body.error||body.details||''}catch{}const extra=response.status===401||response.status===403?' Periksa API key dan policy/RLS Supabase.':response.status===404?' Periksa nama bucket, tabel, atau RPC.':'';throw new Error(`Supabase ${response.status}: ${message||response.statusText}.${extra}`)}return response}
+function audioFormat(file){const ext=file.name.split('.').pop().toLowerCase();const map={'mp3':'audio/mpeg','m4a':'audio/mp4','wav':'audio/wav','ogg':'audio/ogg'};if(!map[ext])throw new Error('Format musik tidak didukung. Pilih MP3, M4A, WAV, atau OGG.');return{ext,mime:file.type&&file.type.startsWith('audio/')?file.type:map[ext]}}
+async function uploadMusic(file){if(!file)return'';if(file.size>10*1024*1024)throw new Error('Musik maksimal 10 MB.');const {ext,mime}=audioFormat(file);const path='music/'+newId()+'.'+ext;const url=base+'/storage/v1/object/'+encodeURIComponent(SUPABASE_BUCKET)+'/'+path.split('/').map(encodeURIComponent).join('/');await api(url,{method:'POST',headers:{'Content-Type':mime,'x-upsert':'false','cache-control':'3600'},body:file});return base+'/storage/v1/object/public/'+encodeURIComponent(SUPABASE_BUCKET)+'/'+path.split('/').map(encodeURIComponent).join('/')}
+function gift(){return{sender:$('sender').value.trim()||'Seseorang',recipient:$('recipient').value.trim()||'Kamu',headline:$('headline').value.trim()||'Sebuah hadiah kecil untukmu',message:$('message').value,flower,theme,photo,music:'',game:$('game').value,question:$('question').value.trim(),answer:$('answer').value.trim(),hint:$('hint').value.trim()}}
+function modal(html){$('modalbox').innerHTML=html;$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}
-$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
-$('previewBtn').onclick=()=>{const g=gift();modal(`<div style="font-size:80px">${esc(g.flower)}</div><h2>${esc(g.headline)}</h2><p>Untuk ${esc(g.recipient)}</p><p>${esc(g.message)}</p><button class="btn" onclick="closeModal()">Kembali edit</button>`)};
-$('create').onclick=async()=>{
- const b=$('create');if(b.disabled)return;
- if($('question').value.trim()&&!$('answer').value.trim()){$('status').textContent='Isi jawaban rahasia atau kosongkan pertanyaannya.';return}
- b.disabled=true;b.textContent='Menyiapkan hadiah…';
- try{
- await photoRead;const g=gift();
- if(musicFile){$('status').textContent='Mengunggah musik…';g.music=await uploadMusic(musicFile)}
- const id=newId();$('status').textContent='Menyimpan hadiah…';
- await api(base+'/rest/v1/gifts',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({id,data:g})});
- const link=location.origin+location.pathname+'#g='+id;
- modal(`<div style="font-size:45px">💌</div><h2>Hadiahmu siap dibagikan!</h2><p>Salin link ini dan kirim kepada ${esc(g.recipient)}.</p><textarea id="linktext" readonly style="width:100%;min-height:65px">${esc(link)}</textarea><p><button class="btn" id="copy">Salin link hadiah</button></p><button class="btn alt" onclick="closeModal()">Tutup</button>`);
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('copy').textContent='Berhasil disalin ♡'}catch(e){$('linktext').focus();$('linktext').select();const ok=document.execCommand('copy');$('copy').textContent=ok?'Berhasil disalin ♡':'Salin link secara manual'}};
- $('status').textContent='Hadiah siap dibagikan ♡';
- }catch(e){$('status').textContent='Gagal: '+e.message+' Periksa pengaturan Supabase.'}
- finally{b.disabled=false;b.textContent='Buat link hadiah ♡'}
-};
-function render(g){
- $('site').classList.add('hidden');$('giftRoot').classList.remove('hidden');
- $('giftRoot').innerHTML=`<div class="gift"><article class="giftcard"><div class="eyebrow">A special delivery for you</div><div style="font-size:110px">${esc(g.flower)}</div><h1>Hai, ${esc(g.recipient)} ♡</h1><p>${esc(g.sender)} mengirimkan hadiah kecil untukmu.</p><button class="btn" id="start">Buka kejutan ♡</button><p class="note">Buka kejutan untuk melihat hadiah.</p></article></div>`;
- $('start').onclick=()=>begin(g);
-}
-function begin(g){
- if(g.question){modal(`<h2>Pertanyaan rahasia</h2><p>${esc(g.question)}</p><input id="secret" placeholder="Tulis jawaban" style="padding:12px;width:100%;border:1px solid #ead8e1;border-radius:10px"><p id="err" class="note"></p><button class="btn" id="send">Kirim</button>`);
- $('send').onclick=()=>{if($('secret').value.trim().toLowerCase()===String(g.answer).trim().toLowerCase()){closeModal();runGame(g)}else $('err').textContent='Belum tepat, coba lagi. '+(g.hint?'Petunjuk: '+g.hint:'')};return}
- runGame(g);
-}
-function runGame(g){
- if(g.game==='none'){openGift(g);return}
- if(g.game==='quiz'){
- const qs=['Hal sederhana yang membuat hari terasa menyenangkan?','Kenangan hangat biasanya tercipta dari…','Apa yang penting dalam keluarga atau hubungan?'];
- const opts=[['Waktu bersama','Hadiah mahal','Menang lomba'],['Momen sederhana','Barang baru','Terburu-buru'],['Saling menghargai','Selalu setuju','Tidak pernah berbeda pendapat']];let i=0;
- function draw(){modal(`<p class="eyebrow">Pertanyaan ${i+1}/3</p><h2>${qs[i]}</h2><div class="opts">${opts[i].map(v=>`<button data-opt>${v}</button>`).join('')}</div>`);
- document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{if(++i===3){closeModal();openGift(g)}else draw()})}draw();
- }else if(g.game==='puzzle'){
- const seq=['Senyum','Cerita','Kenangan'],sh=['Kenangan','Senyum','Cerita'];
- function draw(){let picked=[];modal(`<h2>Susun cerita kecil</h2><p>Tekan kata dengan urutan: Senyum → Cerita → Kenangan.</p><div class="opts">${sh.map(v=>`<button data-word="${v}">${v}</button>`).join('')}</div><p id="pstat" class="note"></p><button class="btn alt" id="reset">Ulangi</button>`);
- document.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{picked.push(b.dataset.word);b.disabled=true;if(picked.length===3){if(picked.join('|')===seq.join('|')){closeModal();openGift(g)}else $('pstat').textContent='Urutan belum tepat. Tekan Ulangi.'}});$('reset').onclick=draw}draw();
- }else{
- const a=['🌷','🌷','💗','💗','🌼','🌼'];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
- modal(`<h2>Memory of Love</h2><p>Temukan tiga pasang simbol.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${a.map((v,i)=>`<button class="cardbtn" data-card="${i}" style="height:65px;font-size:25px">♡</button>`).join('')}</div><p id="count" class="note">Pasangan ditemukan: 0/3</p>`);
- let first=null,lock=false,done=0;
- document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{if(lock||b.dataset.done||b===first)return;const n=+b.dataset.card;b.textContent=a[n];if(!first){first=b;return}
- if(a[+first.dataset.card]===a[n]){first.dataset.done='1';b.dataset.done='1';first=null;done++;$('count').textContent=`Pasangan ditemukan: ${done}/3`;if(done===3){closeModal();openGift(g)}}
- else{lock=true;const old=first;setTimeout(()=>{old.textContent='♡';b.textContent='♡';first=null;lock=false},650)}});
- }
-}
-function openGift(g){
- closeModal();const c=colors[g.theme]||colors.pink;
- $('giftRoot').innerHTML=`<div class="gift" style="background:radial-gradient(circle,#fff,${c[0]} 55%,${c[1]})"><article class="giftcard"><div class="eyebrow">A little gift, just for you</div><div style="font-size:110px">${esc(g.flower)}</div><h1>${esc(g.headline)}</h1><p>Untuk ${esc(g.recipient)} ♡</p>${g.photo?`<img class="giftphoto" src="${esc(g.photo)}" alt="Foto kenangan">`:''}${g.music?`<div style="margin:18px 0"><p class="note">♫ Musik untuk menemani hadiah ini</p><audio controls autoplay loop style="width:100%;max-width:360px" src="${esc(g.music)}"></audio><p class="note">Tekan tombol putar jika musik tidak otomatis berbunyi.</p></div>`:''}<p>${esc(g.message)}</p><p>Dengan penuh kasih,<br><b>${esc(g.sender)}</b></p><a class="btn" href="${esc(location.pathname)}">Kembali ke Wangud Lovee</a></article></div>`;
-}
-function decodeOld(s) {
-  return JSON.parse(
-    decodeURIComponent(escape(atob(s)))
-  );
-}
-
-async function load() {
-  if (location.hash.startsWith('#g=')) {
-    $('site').classList.add('hidden');
-    $('giftRoot').classList.remove('hidden');
-
-    $('giftRoot').innerHTML = `
-      <div class="gift">
-        <div class="giftcard">Memuat hadiah…</div>
-      </div>
-    `;
-
-    try {
-      const id = location.hash.slice(3);
-
-      if (!/^[a-f0-9]{24}$/.test(id)) {
-        throw new Error('ID hadiah tidak valid.');
-      }
-
-      const res = await api(
-        base + '/rest/v1/rpc/get_gift',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            gift_id: id
-          })
-        }
-      );
-
-      const data = await res.json();
-
-      if (!data) {
-        throw new Error('Hadiah tidak ditemukan.');
-      }
-
-      render(data);
-
-    } catch (e) {
-      $('giftRoot').innerHTML = `
-        <div class="gift">
-          <div class="giftcard">
-            <h2>Hadiah belum bisa dibuka</h2>
-            <p>${esc(e.message)}</p>
-            <a class="btn"
-               href="${esc(location.pathname)}">
-              Kembali
-            </a>
-          </div>
-        </div>
-      `;
-    }
-
-  } else if (location.hash.startsWith('#gift=')) {
-    try {
-      render(decodeOld(location.hash.slice(6)));
-    } catch (e) {
-      $('status').textContent =
-        'Link hadiah tidak terbaca.';
-    }
-
-  } else {
-    update();
-  }
-}
-
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+$('previewBtn').addEventListener('click',()=>{const g=gift();modal(`<div style="font-size:80px">${esc(g.flower)}</div><h2>${esc(g.headline)}</h2><p>Untuk ${esc(g.recipient)}</p>${g.photo?`<img class="giftphoto" src="${esc(g.photo)}" alt="Foto kenangan">`:''}<p>${esc(g.message)}</p><button class="btn" type="button" id="previewClose">Kembali edit</button>`);$('previewClose').addEventListener('click',closeModal)});
+$('create').addEventListener('click',async()=>{const button=$('create');if(button.disabled)return;if($('question').value.trim()&&!$('answer').value.trim()){setStatus('Isi jawaban rahasia atau kosongkan pertanyaannya.');$('answer').focus();return}if(!$('question').value.trim()&&$('answer').value.trim()){setStatus('Isi pertanyaan rahasia atau kosongkan jawaban.');$('question').focus();return}button.disabled=true;button.textContent='Menyiapkan hadiah…';try{await photoRead;const g=gift();if(musicFile){setStatus('Mengunggah musik ke Supabase…');g.music=await uploadMusic(musicFile)}const id=newId();setStatus('Menyimpan hadiah…');await api(base+'/rest/v1/gifts',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({id,data:g})});const link=location.origin+location.pathname+'#g='+id;modal(`<div style="font-size:45px">💌</div><h2>Hadiahmu siap dibagikan!</h2><p>Salin link ini dan kirim kepada ${esc(g.recipient)}.</p><textarea id="linktext" readonly style="width:100%;min-height:65px">${esc(link)}</textarea><p><button class="btn" type="button" id="copy">Salin link hadiah</button></p><button class="btn alt" type="button" id="closeCreated">Tutup</button>`);$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link);$('copy').textContent='Berhasil disalin ♡'}catch{const area=$('linktext');area.focus();area.select();const ok=document.execCommand('copy');$('copy').textContent=ok?'Berhasil disalin ♡':'Silakan salin link secara manual'}});$('closeCreated').addEventListener('click',closeModal);setStatus('Hadiah siap dibagikan ♡')}catch(err){console.error(err);setStatus('Gagal: '+err.message)}finally{button.disabled=false;button.textContent='Buat link hadiah ♡'}});
+function render(g){$('site').classList.add('hidden');$('giftRoot').classList.remove('hidden');$('giftRoot').innerHTML=`<div class="gift"><article class="giftcard"><div class="eyebrow">A special delivery for you</div><div style="font-size:110px">${esc(g.flower||'💐')}</div><h1>Hai, ${esc(g.recipient||'Kamu')} ♡</h1><p>${esc(g.sender||'Seseorang')} mengirimkan hadiah kecil untukmu.</p><button class="btn" type="button" id="start">Buka kejutan ♡</button><p class="note">Buka kejutan untuk melihat hadiah.</p></article></div>`;$('start').addEventListener('click',()=>begin(g))}
+function begin(g){if(g.question){modal(`<h2>Pertanyaan rahasia</h2><p>${esc(g.question)}</p><form id="secretForm"><input id="secret" autocomplete="off" placeholder="Tulis jawaban" style="padding:12px;width:100%;border:1px solid #ead8e1;border-radius:10px"><p id="err" class="note" aria-live="polite"></p><button class="btn" type="submit">Kirim</button></form>`);$('secretForm').addEventListener('submit',e=>{e.preventDefault();if($('secret').value.trim().toLocaleLowerCase('id')===String(g.answer||'').trim().toLocaleLowerCase('id')){closeModal();runGame(g)}else $('err').textContent='Belum tepat, coba lagi. '+(g.hint?'Petunjuk: '+g.hint:'')});return}runGame(g)}
+function runGame(g){if(g.game==='none'){openGift(g);return}if(g.game==='quiz'){const questions=[{q:'Hal sederhana yang membuat hari terasa menyenangkan?',a:['Waktu bersama','Hadiah mahal','Menang lomba']},{q:'Kenangan hangat biasanya tercipta dari…',a:['Momen sederhana','Barang baru','Terburu-buru']},{q:'Apa yang penting dalam keluarga atau hubungan?',a:['Saling menghargai','Selalu setuju','Tidak pernah berbeda pendapat']}];let i=0;function draw(){modal(`<p class="eyebrow">Pertanyaan ${i+1}/${questions.length}</p><h2>${questions[i].q}</h2><div class="opts">${questions[i].a.map((v,n)=>`<button type="button" data-opt="${n}">${v}</button>`).join('')}</div>`);document.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{i++;if(i===questions.length){closeModal();openGift(g)}else draw()}))}draw();return}
+if(g.game==='puzzle'){const sequence=['Senyum','Cerita','Kenangan'];const shuffled=['Kenangan','Senyum','Cerita'];function draw(){let picked=[];modal(`<h2>Susun cerita kecil</h2><p>Tekan kata dengan urutan: Senyum → Cerita → Kenangan.</p><div class="opts">${shuffled.map(v=>`<button type="button" data-word="${v}">${v}</button>`).join('')}</div><p id="pstat" class="note" aria-live="polite"></p><button class="btn alt" type="button" id="reset">Ulangi</button>`);document.querySelectorAll('[data-word]').forEach(b=>b.addEventListener('click',()=>{picked.push(b.dataset.word);b.disabled=true;if(picked.length===3){if(picked.join('|')===sequence.join('|')){closeModal();openGift(g)}else $('pstat').textContent='Urutan belum tepat. Tekan Ulangi.'}}));$('reset').addEventListener('click',draw)}draw();return}
+// Memory game
+const symbols=['🌷','🌷','💗','💗','🌼','🌼'];for(let i=symbols.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[symbols[i],symbols[j]]=[symbols[j],symbols[i]]}modal(`<h2>Memory of Love</h2><p>Temukan tiga pasang simbol.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${symbols.map((v,i)=>`<button type="button" class="cardbtn" data-card="${i}" style="height:65px;font-size:25px">♡</button>`).join('')}</div><p id="count" class="note">Pasangan ditemukan: 0/3</p>`);let first=null,locked=false,done=0;document.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>{if(locked||b.dataset.done||b===first)return;const index=Number(b.dataset.card);b.textContent=symbols[index];if(!first){first=b;return}if(symbols[Number(first.dataset.card)]===symbols[index]){first.dataset.done='1';b.dataset.done='1';first=null;done++;$('count').textContent=`Pasangan ditemukan: ${done}/3`;if(done===3){closeModal();openGift(g)}}else{locked=true;const previous=first;setTimeout(()=>{previous.textContent='♡';b.textContent='♡';first=null;locked=false},700)}}))}
+function openGift(g){closeModal();const c=colors[g.theme]||colors.pink;const musicHtml=g.music?`<div style="margin:18px 0"><p class="note">♫ Musik untuk menemani hadiah ini</p><audio controls autoplay loop preload="none" style="width:100%;max-width:360px" src="${esc(g.music)}"></audio><p class="note">Jika musik tidak otomatis berbunyi, tekan tombol putar.</p></div>`:'';$('giftRoot').innerHTML=`<div class="gift" style="background:radial-gradient(circle,#fff,${c[0]} 55%,${c[1]})"><article class="giftcard"><div class="eyebrow">A little gift, just for you</div><div style="font-size:110px">${esc(g.flower||'💐')}</div><h1>${esc(g.headline||'Sebuah hadiah kecil untukmu')}</h1><p>Untuk ${esc(g.recipient||'Kamu')} ♡</p>${g.photo?`<img class="giftphoto" src="${esc(g.photo)}" alt="Foto kenangan">`:''}${musicHtml}<p>${esc(g.message||'')}</p><p>Dengan penuh kasih,<br><b>${esc(g.sender||'Seseorang')}</b></p><a class="btn" href="${esc(location.pathname)}">Kembali ke Wangud Lovee</a></article></div>`}
+function decodeOld(encoded){return JSON.parse(decodeURIComponent(escape(atob(encoded))))}
+async function load(){if(location.hash.startsWith('#g=')){$('site').classList.add('hidden');$('giftRoot').classList.remove('hidden');$('giftRoot').innerHTML='<div class="gift"><div class="giftcard">Memuat hadiah…</div></div>';try{const id=location.hash.slice(3);if(!/^[a-f0-9]{24}$/i.test(id))throw new Error('ID hadiah tidak valid.');const response=await api(base+'/rest/v1/rpc/get_gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gift_id:id})});let data=await response.json();if(Array.isArray(data))data=data[0];if(!data)throw new Error('Hadiah tidak ditemukan.');render(data)}catch(err){console.error(err);$('giftRoot').innerHTML=`<div class="gift"><div class="giftcard"><h2>Hadiah belum bisa dibuka</h2><p>${esc(err.message)}</p><a class="btn" href="${esc(location.pathname)}">Kembali</a></div></div>`}}else if(location.hash.startsWith('#gift=')){try{render(decodeOld(location.hash.slice(6)))}catch(err){setStatus('Link hadiah lama tidak terbaca.')}}else{update()}}
 load();
-</script>
-</body>
-</html>
+</script></body></html>
