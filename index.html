@@ -70,21 +70,26 @@ $('music').onchange = e => {
   if (!f) return;
 
   const ext = f.name.split('.').pop().toLowerCase();
+  const allowed = ['mp3', 'm4a', 'wav'];
 
-  if (!['mp3', 'm4a', 'wav'].includes(ext)) {
-    $('status').textContent = 'Pilih file MP3, M4A, atau WAV.';
+  if (!allowed.includes(ext)) {
+    $('status').textContent =
+      'Format file: ' + ext +
+      '. Gunakan MP3, M4A, atau WAV.';
     e.target.value = '';
     return;
   }
 
   if (f.size > 10 * 1024 * 1024) {
-    $('status').textContent = 'Ukuran musik maksimal 10 MB.';
+    $('status').textContent = 'Musik maksimal 10 MB.';
     e.target.value = '';
     return;
   }
 
   musicFile = f;
-  $('status').textContent = f.name + ' siap diunggah ♡';
+
+  $('status').textContent =
+    'Musik siap diunggah ♡ ' + f.name;
 };
  
 function newId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}
